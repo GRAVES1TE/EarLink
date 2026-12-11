@@ -2,7 +2,7 @@
 
 # EarLink
 
-**Нативная open-source утилита для Windows 10/11 — мониторинг заряда BLE, перехват Bluetooth A2DP в один клик и защита стереозвука (Hands-Free Guard)**
+**Нативная open-source утилита для Windows 10/11 с поддержкой Apple AirPods — мониторинг заряда BLE, перехват Bluetooth A2DP в один клик и защита стереозвука (Hands-Free Guard)**
 
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=flat-square&logo=windows)](https://github.com/GRAVES1TE/EarLink)
 [![.NET](https://img.shields.io/badge/.NET-8.0%20WPF-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
@@ -24,6 +24,18 @@
   - **Жёсткая (опционально, разовый UAC):** полностью отключает профиль Hands-Free в диспетчере устройств для 100% защиты в Discord и браузерах.
 - **Автопауза медиа:** интеграция с Windows SMTC (Spotify, браузеры, плееры).
 - **Интерфейс в стиле iOS 26 (OLED Dark / Light):** бесшовный кастомный заголовок окна (`WindowChrome` + DWM скругление углов Windows 11), плавные быстрые анимации (`160–210 мс`), системный трей с динамическим кольцом заряда, автозапуск Windows и сохранение настроек в JSON.
+
+---
+
+## Поддерживаемые устройства
+
+| Модель | BLE-заряд (L / R / Case) | Карточка кейса | Подключение A2DP / HFP-защита |
+|---|---|---|---|
+| **AirPods Pro 2 (USB-C / Lightning)** | Да *(проверено на железе)* | Да | Да |
+| **AirPods Pro (1-го поколения)** | Да | Да | Да |
+| **AirPods 4 / AirPods 4 (ANC)** | Да | Да | Да |
+| **AirPods (1 / 2 / 3-го поколения)** | Да | Да | Да |
+| **AirPods Max (Lightning / USB-C)** | Да | — | Да |
 
 ---
 
@@ -72,7 +84,7 @@ dotnet publish src/EarLink.App/EarLink.App.csproj `
 ## Отказ от ответственности и лицензия
 
 Проект распространяется под лицензией **MIT** — см. [LICENSE](LICENSE).
-EarLink является независимым open-source проектом и никак не аффилирован с Apple Inc. Вся реализация сетевых протоколов и векторная графика интерфейса написаны с нуля.
+EarLink является независимым open-source проектом и никак не аффилирован с Apple Inc. Apple и AirPods являются зарегистрированными товарными знаками Apple Inc. и упоминаются исключительно для обозначения совместимости. Вся реализация протоколов и векторная графика интерфейса написаны с нуля.
 
 ---
 
