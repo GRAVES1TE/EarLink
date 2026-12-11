@@ -342,6 +342,15 @@
                         </Grid>
                     </Border>
 
+                    <Border Style="{StaticResource CapsuleRowStyle}" Margin="0,0,0,14">
+                        <Grid>
+                            <TextBlock Text="Ярлык в меню «Пуск»" FontSize="15" VerticalAlignment="Center"/>
+                            <CheckBox Style="{StaticResource AppleSwitchStyle}"
+                                      HorizontalAlignment="Right"
+                                      IsChecked="{Binding StartMenuShortcutEnabled, Mode=TwoWay}"/>
+                        </Grid>
+                    </Border>
+
                     <Border Style="{StaticResource CapsuleRowStyle}" Margin="0,0,0,20">
                         <Grid>
                             <TextBlock Text="Аудиоустройства" FontSize="15" VerticalAlignment="Center"/>

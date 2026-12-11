@@ -215,6 +215,21 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
         }
     }
 
+    private bool _startMenuShortcutEnabled;
+    public bool StartMenuShortcutEnabled
+    {
+        get => _startMenuShortcutEnabled;
+        set
+        {
+            if (_startMenuShortcutEnabled == value) return;
+            if (StartMenuShortcutService.SetEnabled(value))
+            {
+                _startMenuShortcutEnabled = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
     private string _activeOutputName = "Выход Windows";
     public string ActiveOutputName
     {
@@ -224,6 +239,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
 
     public void Start()
     {
+        StartMenuShortcutService.EnsureShortcutForCurrentExe();
         LoadSavedSettings();
 
         _store.StateChanged += (_, updated) =>
@@ -254,12 +270,14 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
             _softHfpGuardEnabled = s.SoftHfpGuardEnabled;
             _savedCaptureEndpointId = s.PreferredCaptureEndpointId;
             _autostartEnabled = AutostartService.IsEnabled();
+            _startMenuShortcutEnabled = StartMenuShortcutService.Exists();
 
             OnPropertyChanged(nameof(IsDarkTheme));
             OnPropertyChanged(nameof(AutoPauseEnabled));
             OnPropertyChanged(nameof(CasePopupEnabled));
             OnPropertyChanged(nameof(SoftHfpGuardEnabled));
             OnPropertyChanged(nameof(AutostartEnabled));
+            OnPropertyChanged(nameof(StartMenuShortcutEnabled));
         }
         finally
         {

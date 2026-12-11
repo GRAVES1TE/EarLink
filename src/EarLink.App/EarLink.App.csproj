@@ -8,6 +8,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>EarLink</AssemblyName>
     <RootNamespace>EarLink.App</RootNamespace>
+    <ApplicationIcon>Assets\EarLink.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
