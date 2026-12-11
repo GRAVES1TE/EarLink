@@ -1,0 +1,70 @@
+<Window x:Class="EarLink.App.Windows.CasePopupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:EarLink.App.Controls"
+        Title="EarLink Case Popup"
+        Width="336" SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI Variable, Segoe UI">
+    <Border x:Name="CardRoot"
+            Margin="12"
+            CornerRadius="28"
+            Background="{DynamicResource BgWindowBrush}"
+            Padding="20,20,20,18"
+            RenderTransformOrigin="0.5,0.85">
+        <Border.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1"/>
+                <TranslateTransform x:Name="CardSlide" Y="0"/>
+            </TransformGroup>
+        </Border.RenderTransform>
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="34" ShadowDepth="10" Opacity="0.62"/>
+        </Border.Effect>
+
+        <StackPanel>
+            <TextBlock Text="{Binding DeviceTitle}"
+                       FontSize="18" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,12"/>
+
+            <!-- Студийный вектор наушников и кейса -->
+            <controls:HeadphonesIllustration HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+            <!-- 3 кольца 34px с процентами снизу -->
+            <UniformGrid Columns="3" Margin="0,0,0,18">
+                <controls:BatteryRingControl Label="Левый"
+                                             Percent="{Binding LeftPercent}"
+                                             IsCharging="{Binding LeftCharging}"/>
+                <controls:BatteryRingControl Label="Правый"
+                                             Percent="{Binding RightPercent}"
+                                             IsCharging="{Binding RightCharging}"/>
+                <controls:BatteryRingControl Label="Кейс"
+                                             Percent="{Binding CasePercent}"
+                                             IsCharging="{Binding CaseCharging}"/>
+            </UniformGrid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Style="{StaticResource ApplePrimaryButtonStyle}"
+                        Content="Подключить"
+                        Margin="0,0,8,0"
+                        Click="ConnectAudio_Click"/>
+                <Button Grid.Column="1"
+                        Style="{StaticResource AppleSecondaryButtonStyle}"
+                        Content="Скрыть"
+                        Click="Dismiss_Click"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

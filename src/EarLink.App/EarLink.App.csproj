@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>EarLink</AssemblyName>
+    <RootNamespace>EarLink.App</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EarLink.Core\EarLink.Core.csproj" />
+    <ProjectReference Include="..\EarLink.Bluetooth\EarLink.Bluetooth.csproj" />
+    <ProjectReference Include="..\EarLink.Audio\EarLink.Audio.csproj" />
+  </ItemGroup>
+</Project>

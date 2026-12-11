@@ -1,0 +1,99 @@
+<Window x:Class="EarLink.App.Windows.TrayFlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:EarLink.App.Controls"
+        Title="EarLink Flyout"
+        Width="360" SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI Variable, Segoe UI">
+    <!-- OLED-окно трея без лишних рамок (DESIGN.md) -->
+    <Border x:Name="CardRoot"
+            Margin="12"
+            CornerRadius="28"
+            Background="{DynamicResource BgWindowBrush}"
+            Padding="18,18,18,16"
+            RenderTransformOrigin="0.5,1">
+        <Border.RenderTransform>
+            <TranslateTransform x:Name="CardSlide" Y="0"/>
+        </Border.RenderTransform>
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="32" ShadowDepth="10" Opacity="0.62"/>
+        </Border.Effect>
+
+        <StackPanel>
+            <!-- Шапка: только название -->
+            <TextBlock Text="{Binding DeviceTitle}"
+                       FontSize="16.5" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       HorizontalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       Margin="0,2,0,16"/>
+
+            <!-- 3 кольца заряда 34px с процентами под кольцом -->
+            <UniformGrid Columns="3" Margin="0,0,0,18">
+                <controls:BatteryRingControl Label="Левый"
+                                             Percent="{Binding LeftPercent}"
+                                             IsCharging="{Binding LeftCharging}"/>
+                <controls:BatteryRingControl Label="Правый"
+                                             Percent="{Binding RightPercent}"
+                                             IsCharging="{Binding RightCharging}"/>
+                <controls:BatteryRingControl Label="Кейс"
+                                             Percent="{Binding CasePercent}"
+                                             IsCharging="{Binding CaseCharging}"/>
+            </UniformGrid>
+
+            <!-- Пилюля «Режим прослушивания» (иконки внутри, подписи снизу) -->
+            <controls:ListeningModeBar x:Name="FlyoutModeBar"
+                                       ModeGroupName="FlyoutListeningMode"
+                                       IsEnabled="{Binding AapAvailable}"
+                                       Margin="0,0,0,16"/>
+
+            <!-- Капсульные строки без описаний внутри -->
+            <Border Style="{StaticResource CapsuleRowStyle}" Margin="0,0,0,10">
+                <Grid>
+                    <TextBlock Text="Автопауза"
+                               FontSize="14.5" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <CheckBox Style="{StaticResource AppleSwitchStyle}"
+                              HorizontalAlignment="Right"
+                              IsChecked="{Binding AutoPauseEnabled, Mode=TwoWay}"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CapsuleRowStyle}" Margin="0,0,0,14">
+                <Grid>
+                    <TextBlock Text="Защита от Hands-Free"
+                               FontSize="14.5" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <CheckBox Style="{StaticResource AppleSwitchStyle}"
+                              HorizontalAlignment="Right"
+                              IsChecked="{Binding SoftHfpGuardEnabled, Mode=TwoWay}"/>
+                </Grid>
+            </Border>
+
+            <!-- Кнопки действий -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Style="{StaticResource ApplePrimaryButtonStyle}"
+                        Content="Подключить"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,0,8,0"
+                        Click="SwitchAudio_Click"/>
+
+                <Button Grid.Column="1"
+                        Style="{StaticResource AppleSecondaryButtonStyle}"
+                        Content="Настройки"
+                        Click="OpenSettings_Click"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

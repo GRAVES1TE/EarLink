@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{D3AF5478-23CE-470D-AC47-D5CE16A57E2A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EarLink.Core", "src\EarLink.Core\EarLink.Core.csproj", "{E4192D12-A5A0-4BF6-95A2-5B40E3CF84E6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EarLink.Bluetooth", "src\EarLink.Bluetooth\EarLink.Bluetooth.csproj", "{CDE194CD-3FA3-4575-B355-C6CF6B953F15}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EarLink.Audio", "src\EarLink.Audio\EarLink.Audio.csproj", "{34A6E8B3-3665-4DED-9D9A-06E8BE097C79}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EarLink.Spike", "src\EarLink.Spike\EarLink.Spike.csproj", "{59F4E099-E004-4158-82EE-9D6579C433C8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{7BFDC8AA-1733-40D8-A38E-55EB668B42E3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EarLink.Tests", "tests\EarLink.Tests\EarLink.Tests.csproj", "{D6BD897E-68E9-4460-A5CB-B1435761D622}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EarLink.App", "src\EarLink.App\EarLink.App.csproj", "{3E5494BA-853A-4B63-8771-31225D73C9B3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E4192D12-A5A0-4BF6-95A2-5B40E3CF84E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4192D12-A5A0-4BF6-95A2-5B40E3CF84E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4192D12-A5A0-4BF6-95A2-5B40E3CF84E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4192D12-A5A0-4BF6-95A2-5B40E3CF84E6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CDE194CD-3FA3-4575-B355-C6CF6B953F15}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CDE194CD-3FA3-4575-B355-C6CF6B953F15}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CDE194CD-3FA3-4575-B355-C6CF6B953F15}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CDE194CD-3FA3-4575-B355-C6CF6B953F15}.Release|Any CPU.Build.0 = Release|Any CPU
+		{34A6E8B3-3665-4DED-9D9A-06E8BE097C79}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34A6E8B3-3665-4DED-9D9A-06E8BE097C79}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34A6E8B3-3665-4DED-9D9A-06E8BE097C79}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34A6E8B3-3665-4DED-9D9A-06E8BE097C79}.Release|Any CPU.Build.0 = Release|Any CPU
+		{59F4E099-E004-4158-82EE-9D6579C433C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59F4E099-E004-4158-82EE-9D6579C433C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59F4E099-E004-4158-82EE-9D6579C433C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59F4E099-E004-4158-82EE-9D6579C433C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D6BD897E-68E9-4460-A5CB-B1435761D622}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6BD897E-68E9-4460-A5CB-B1435761D622}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D6BD897E-68E9-4460-A5CB-B1435761D622}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D6BD897E-68E9-4460-A5CB-B1435761D622}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E5494BA-853A-4B63-8771-31225D73C9B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E5494BA-853A-4B63-8771-31225D73C9B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E5494BA-853A-4B63-8771-31225D73C9B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E5494BA-853A-4B63-8771-31225D73C9B3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E4192D12-A5A0-4BF6-95A2-5B40E3CF84E6} = {D3AF5478-23CE-470D-AC47-D5CE16A57E2A}
+		{CDE194CD-3FA3-4575-B355-C6CF6B953F15} = {D3AF5478-23CE-470D-AC47-D5CE16A57E2A}
+		{34A6E8B3-3665-4DED-9D9A-06E8BE097C79} = {D3AF5478-23CE-470D-AC47-D5CE16A57E2A}
+		{59F4E099-E004-4158-82EE-9D6579C433C8} = {D3AF5478-23CE-470D-AC47-D5CE16A57E2A}
+		{D6BD897E-68E9-4460-A5CB-B1435761D622} = {7BFDC8AA-1733-40D8-A38E-55EB668B42E3}
+		{3E5494BA-853A-4B63-8771-31225D73C9B3} = {D3AF5478-23CE-470D-AC47-D5CE16A57E2A}
+	EndGlobalSection
+EndGlobal

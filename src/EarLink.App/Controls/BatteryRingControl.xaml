@@ -1,0 +1,45 @@
+<UserControl x:Class="EarLink.App.Controls.BatteryRingControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="84">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <!-- Кольцо 34px (DESIGN.md: внутри пусто или только молния зарядки) -->
+        <Grid Width="36" Height="36" HorizontalAlignment="Center">
+            <Ellipse Width="34" Height="34"
+                     Stroke="{DynamicResource SurfaceTrackBrush}"
+                     StrokeThickness="3.2"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Path x:Name="ArcPath"
+                  StrokeThickness="3.2"
+                  StrokeStartLineCap="Round"
+                  StrokeEndLineCap="Round"
+                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                  Width="36" Height="36"/>
+            <Path x:Name="ChargingBadge"
+                  Data="M5,0 L0.8,6.2 L4.4,6.2 L3.4,11 L9.2,4.6 L5.6,4.6 Z"
+                  Fill="{DynamicResource GreenBrush}"
+                  Width="9" Height="11"
+                  Stretch="Uniform"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Visibility="Collapsed"/>
+        </Grid>
+
+        <!-- Процент ПОД кольцом с табличными цифрами -->
+        <TextBlock x:Name="PercentText"
+                   Text="--"
+                   FontSize="14"
+                   FontWeight="Medium"
+                   Typography.NumeralAlignment="Tabular"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   HorizontalAlignment="Center"
+                   Margin="0,7,0,0"/>
+
+        <TextBlock x:Name="LabelText"
+                   Text=""
+                   FontSize="11.5"
+                   Foreground="{DynamicResource TextTertiaryBrush}"
+                   HorizontalAlignment="Center"
+                   Margin="0,1,0,0"/>
+    </StackPanel>
+</UserControl>

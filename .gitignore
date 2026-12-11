@@ -1,0 +1,25 @@
+# Build outputs
+bin/
+obj/
+out/
+publish/
+
+# IDE & Editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Brainstorm / temporary agent artifacts
+.superpowers/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+dist/
+run-earlink.cmd
+PRODUCT.md
+AGENTS.md
+DESIGN.md
