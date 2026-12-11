@@ -54,7 +54,7 @@
                                        Margin="0,0,0,16"/>
 
             <!-- Капсульные строки без описаний внутри -->
-            <Border Style="{StaticResource CapsuleRowStyle}" Margin="0,0,0,10">
+            <Border Style="{StaticResource CapsuleRowStyle}" Margin="0,0,0,10" IsEnabled="{Binding AapAvailable}">
                 <Grid>
                     <TextBlock Text="Автопауза"
                                FontSize="14.5" VerticalAlignment="Center"

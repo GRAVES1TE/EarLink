@@ -33,7 +33,7 @@ public sealed class AppSettingsServiceTests : IDisposable
         var loaded = svc.Load();
 
         Assert.True(loaded.IsDarkTheme);
-        Assert.True(loaded.AutoPauseEnabled);
+        Assert.False(loaded.AutoPauseEnabled);
         Assert.True(loaded.CasePopupEnabled);
     }
 

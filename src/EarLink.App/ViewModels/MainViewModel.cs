@@ -118,7 +118,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
         }
     }
 
-    private bool _autoPauseEnabled = true;
+    private bool _autoPauseEnabled;
     public bool AutoPauseEnabled
     {
         get => _autoPauseEnabled;
@@ -248,7 +248,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
             var s = _settingsService.Load();
             _isDarkTheme = s.IsDarkTheme;
             ThemeManager.ApplyTheme(_isDarkTheme);
-            _autoPauseEnabled = s.AutoPauseEnabled;
+            _autoPauseEnabled = AapAvailable && s.AutoPauseEnabled;
             _autoPause.IsEnabled = _autoPauseEnabled;
             _casePopupEnabled = s.CasePopupEnabled;
             _softHfpGuardEnabled = s.SoftHfpGuardEnabled;

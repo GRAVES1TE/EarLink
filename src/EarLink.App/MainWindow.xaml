@@ -233,7 +233,7 @@
                 <StackPanel x:Name="PageAudio" Visibility="Collapsed">
                     <TextBlock Text="Датчики и звук" FontSize="26" FontWeight="SemiBold" Margin="6,0,0,18"/>
 
-                    <Border Style="{StaticResource CapsuleRowStyle}">
+                    <Border Style="{StaticResource CapsuleRowStyle}" IsEnabled="{Binding AapAvailable}">
                         <Grid>
                             <TextBlock Text="Автопауза" FontSize="15" VerticalAlignment="Center"/>
                             <CheckBox Style="{StaticResource AppleSwitchStyle}"
@@ -241,7 +241,7 @@
                                       IsChecked="{Binding AutoPauseEnabled, Mode=TwoWay}"/>
                         </Grid>
                     </Border>
-                    <TextBlock Text="Ставит медиа на паузу, когда наушники убраны в кейс."
+                    <TextBlock Text="Доступно при подключении моста AAP (в разработке)."
                                Style="{StaticResource FooterCaptionStyle}"/>
 
                     <Border Style="{StaticResource CapsuleRowStyle}">

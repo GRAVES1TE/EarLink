@@ -4,7 +4,7 @@ namespace EarLink.Core.Settings;
 
 public sealed record EarLinkSettings(
     bool IsDarkTheme = true,
-    bool AutoPauseEnabled = true,
+    bool AutoPauseEnabled = false,
     bool CasePopupEnabled = true,
     bool SoftHfpGuardEnabled = true,
     string? PreferredCaptureEndpointId = null);
