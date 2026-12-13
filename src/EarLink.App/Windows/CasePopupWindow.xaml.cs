@@ -22,8 +22,21 @@ public partial class CasePopupWindow : Window
         _autoHideTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(7) };
         _autoHideTimer.Tick += (_, _) =>
         {
+            if (IsMouseOver)
+                return;
+
             _autoHideTimer.Stop();
             HideAnimated();
+        };
+
+        MouseEnter += (_, _) => _autoHideTimer.Stop();
+        MouseLeave += (_, _) =>
+        {
+            if (IsVisible && !_isHiding)
+            {
+                _autoHideTimer.Stop();
+                _autoHideTimer.Start();
+            }
         };
     }
 
@@ -33,6 +46,7 @@ public partial class CasePopupWindow : Window
             return;
 
         _isHiding = false;
+
         CardRoot.Opacity = 0;
         CardSlide.Y = 18;
         CardScale.ScaleX = 0.96;
@@ -79,9 +93,11 @@ public partial class CasePopupWindow : Window
         CardSlide.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, 10, duration));
     }
 
-    private void ConnectAudio_Click(object sender, RoutedEventArgs e)
+    private void PrimaryAction_Click(object sender, RoutedEventArgs e)
     {
-        _vm.SwitchAudioToHeadphones();
+        if (!_vm.IsAirPodsDefaultOutput)
+            _vm.SwitchAudioToHeadphones();
+
         _autoHideTimer.Stop();
         HideAnimated();
     }

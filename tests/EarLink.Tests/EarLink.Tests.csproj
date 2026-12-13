@@ -4,6 +4,7 @@
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
 
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
@@ -18,12 +19,14 @@
 
   <ItemGroup>
     <Using Include="Xunit" />
+    <Using Include="System.IO" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\EarLink.Core\EarLink.Core.csproj" />
     <ProjectReference Include="..\..\src\EarLink.Bluetooth\EarLink.Bluetooth.csproj" />
     <ProjectReference Include="..\..\src\EarLink.Audio\EarLink.Audio.csproj" />
+    <ProjectReference Include="..\..\src\EarLink.App\EarLink.App.csproj" />
   </ItemGroup>
 
 </Project>

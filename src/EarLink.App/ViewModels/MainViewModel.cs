@@ -17,13 +17,27 @@ namespace EarLink.App.ViewModels;
 public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
 {
     private readonly EarLinkStateStore _store = new();
-    private readonly BleContinuityWatcher _bleWatcher = new(minRssiFallback: -88);
-    private readonly CoreAudioController _audioController = new();
-    private readonly MediaAutoPauseService _autoPause = new();
+    private readonly object _audioInitLock = new();
+    private BleContinuityWatcher? _bleWatcher;
+    private CoreAudioController? _audioController;
+    private MediaAutoPauseService? _autoPause;
     private readonly IAapTransport _aapTransport = new NullAapTransport();
     private readonly AppSettingsService _settingsService = new();
     private string? _savedCaptureEndpointId;
     private bool _isLoadingSettings;
+    private bool _settingsLoaded;
+
+    private CoreAudioController AudioController
+    {
+        get
+        {
+            if (_audioController is not null) return _audioController;
+            lock (_audioInitLock)
+            {
+                return _audioController ??= new CoreAudioController();
+            }
+        }
+    }
 
     private bool _lastLidOpen;
     private byte _lastLidCounter;
@@ -54,6 +68,8 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
             OnPropertyChanged(nameof(RightCharging));
             OnPropertyChanged(nameof(CaseCharging));
             OnPropertyChanged(nameof(EarStatusSummary));
+            OnPropertyChanged(nameof(OverviewSubtitle));
+            OnPropertyChanged(nameof(IsCaseLedAmber));
             OnPropertyChanged(nameof(AapAvailable));
             OnPropertyChanged(nameof(AapStatusBanner));
             OnPropertyChanged(nameof(TrayTooltip));
@@ -80,6 +96,30 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
         : "Не в сети";
 
     public bool IsConnectedBadge => State.IsAudioConnected || State.IsBleVisible;
+
+    private bool _isAirPodsDefaultOutput;
+    public bool IsAirPodsDefaultOutput
+    {
+        get => _isAirPodsDefaultOutput;
+        private set
+        {
+            if (_isAirPodsDefaultOutput == value) return;
+            _isAirPodsDefaultOutput = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CasePopupActionText));
+            OnPropertyChanged(nameof(OverviewSubtitle));
+        }
+    }
+
+    public string CasePopupActionText => IsAirPodsDefaultOutput ? "Готово" : "Подключить";
+
+    public string OverviewSubtitle =>
+        IsAirPodsDefaultOutput ? "Подключено • Стереозвук активен"
+        : State.IsAudioConnected ? "Подключено к ПК"
+        : State.IsBleVisible ? EarStatusSummary
+        : "Откройте кейс рядом с ПК";
+
+    public bool IsCaseLedAmber => (CaseCharging && (CasePercent ?? 100) < 95) || (CasePercent is < 20);
 
     public int? LeftPercent => State.Battery.Left.Percent;
     public int? RightPercent => State.Battery.Right.Percent;
@@ -126,7 +166,8 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
         {
             if (_autoPauseEnabled == value) return;
             _autoPauseEnabled = value;
-            _autoPause.IsEnabled = value;
+            if (_autoPause is not null)
+                _autoPause.IsEnabled = value;
             OnPropertyChanged();
             PersistSettings();
         }
@@ -153,7 +194,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
         {
             if (_softHfpGuardEnabled == value) return;
             _softHfpGuardEnabled = value;
-            _audioController.ConfigureSoftHfpGuard(value, SelectedPcMic?.Id);
+            AudioController.ConfigureSoftHfpGuard(value, SelectedPcMic?.Id);
             OnPropertyChanged();
             PersistSettings();
         }
@@ -180,7 +221,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
             _selectedPcMic = value;
             _savedCaptureEndpointId = value?.Id;
             if (SoftHfpGuardEnabled && value is not null)
-                _audioController.ConfigureSoftHfpGuard(true, value.Id);
+                AudioController.ConfigureSoftHfpGuard(true, value.Id);
             OnPropertyChanged();
             PersistSettings();
         }
@@ -237,27 +278,10 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
         private set { _activeOutputName = value; OnPropertyChanged(); }
     }
 
-    public void Start()
+    public void LoadThemeAndSettingsSync()
     {
-        StartMenuShortcutService.EnsureShortcutForCurrentExe();
-        LoadSavedSettings();
-
-        _store.StateChanged += (_, updated) =>
-        {
-            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() => State = updated);
-        };
-
-        _store.UpdateAapStatus(_aapTransport.Status, _aapTransport.StatusDetail);
-        RefreshAudioEndpoints();
-
-        _bleWatcher.SnapshotReceived += OnBleSnapshotReceived;
-        _bleWatcher.Start();
-
-        _ = _autoPause.InitializeAsync();
-    }
-
-    private void LoadSavedSettings()
-    {
+        if (_settingsLoaded) return;
+        _settingsLoaded = true;
         _isLoadingSettings = true;
         try
         {
@@ -265,24 +289,62 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
             _isDarkTheme = s.IsDarkTheme;
             ThemeManager.ApplyTheme(_isDarkTheme);
             _autoPauseEnabled = AapAvailable && s.AutoPauseEnabled;
-            _autoPause.IsEnabled = _autoPauseEnabled;
             _casePopupEnabled = s.CasePopupEnabled;
             _softHfpGuardEnabled = s.SoftHfpGuardEnabled;
             _savedCaptureEndpointId = s.PreferredCaptureEndpointId;
-            _autostartEnabled = AutostartService.IsEnabled();
-            _startMenuShortcutEnabled = StartMenuShortcutService.Exists();
 
             OnPropertyChanged(nameof(IsDarkTheme));
             OnPropertyChanged(nameof(AutoPauseEnabled));
             OnPropertyChanged(nameof(CasePopupEnabled));
             OnPropertyChanged(nameof(SoftHfpGuardEnabled));
-            OnPropertyChanged(nameof(AutostartEnabled));
-            OnPropertyChanged(nameof(StartMenuShortcutEnabled));
         }
         finally
         {
             _isLoadingSettings = false;
         }
+    }
+
+    public void Start()
+    {
+        LoadThemeAndSettingsSync();
+
+        _store.StateChanged += (_, updated) =>
+        {
+            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() => State = updated);
+        };
+
+        _store.UpdateAapStatus(_aapTransport.Status, _aapTransport.StatusDetail);
+
+        // Тяжёлую инициализацию (COM Core Audio, ярлык «Пуск», реестр, WinRT BLE и SMTC) уводим с UI-потока.
+        _ = Task.Run(() =>
+        {
+            StartMenuShortcutService.EnsureShortcutForCurrentExe();
+            bool autostart = AutostartService.IsEnabled();
+            bool shortcut = StartMenuShortcutService.Exists();
+
+            var renders = AudioController.GetRenderEndpoints();
+            var captures = AudioController.GetCaptureEndpoints();
+
+            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() =>
+            {
+                _autostartEnabled = autostart;
+                _startMenuShortcutEnabled = shortcut;
+                OnPropertyChanged(nameof(AutostartEnabled));
+                OnPropertyChanged(nameof(StartMenuShortcutEnabled));
+                ApplyAudioEndpoints(renders, captures);
+            });
+
+            var watcher = new BleContinuityWatcher(minRssiFallback: -88);
+            watcher.SnapshotReceived += OnBleSnapshotReceived;
+            _bleWatcher = watcher;
+            watcher.Start();
+
+            if (_autoPauseEnabled)
+            {
+                _autoPause = new MediaAutoPauseService { IsEnabled = true };
+                _ = _autoPause.InitializeAsync();
+            }
+        });
     }
 
     private void PersistSettings()
@@ -300,9 +362,13 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
 
     public void RefreshAudioEndpoints()
     {
-        var renders = _audioController.GetRenderEndpoints();
-        var captures = _audioController.GetCaptureEndpoints();
+        var renders = AudioController.GetRenderEndpoints();
+        var captures = AudioController.GetCaptureEndpoints();
+        ApplyAudioEndpoints(renders, captures);
+    }
 
+    private void ApplyAudioEndpoints(IReadOnlyList<AudioEndpointInfo> renders, IReadOnlyList<AudioEndpointInfo> captures)
+    {
         RenderEndpoints.Clear();
         foreach (var ep in renders) RenderEndpoints.Add(ep);
 
@@ -315,6 +381,9 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
 
         var airpodsRender = renders.FirstOrDefault(r =>
             r.FriendlyName.Contains("AirPods", StringComparison.OrdinalIgnoreCase) && !r.IsHandsFree);
+
+        IsAirPodsDefaultOutput = activeRender is not null && airpodsRender is not null &&
+            string.Equals(activeRender.Id, airpodsRender.Id, StringComparison.OrdinalIgnoreCase);
 
         if (airpodsRender is not null)
         {
@@ -364,7 +433,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
         if (target is null)
             return false;
 
-        bool ok = _audioController.SetDefaultRenderEndpoint(target.Id);
+        bool ok = AudioController.SetDefaultRenderEndpoint(target.Id);
         RefreshAudioEndpoints();
         return ok;
     }
@@ -381,7 +450,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
 
     public bool SwitchAudioToEndpoint(string endpointId)
     {
-        bool ok = _audioController.SetDefaultRenderEndpoint(endpointId);
+        bool ok = AudioController.SetDefaultRenderEndpoint(endpointId);
         RefreshAudioEndpoints();
         return ok;
     }
@@ -395,7 +464,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
             ? "AirPods"
             : State.DisplayName;
 
-        bool ok = await _audioController.SetHardHfpDisabledAsync(filter, disable);
+        bool ok = await AudioController.SetHardHfpDisabledAsync(filter, disable);
         if (ok)
         {
             _hardHfpDisabled = disable;
@@ -418,7 +487,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
         _store.ApplyBleSnapshot(snap, displayName: name);
 
         // Автопауза при снятии/надевании наушника.
-        if (_autoPauseEnabled)
+        if (_autoPauseEnabled && _autoPause is not null)
         {
             _ = _autoPause.HandleEarStateAsync(snap.EarDetection);
         }
@@ -454,9 +523,12 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        _bleWatcher.SnapshotReceived -= OnBleSnapshotReceived;
-        await _bleWatcher.DisposeAsync();
+        if (_bleWatcher is not null)
+        {
+            _bleWatcher.SnapshotReceived -= OnBleSnapshotReceived;
+            await _bleWatcher.DisposeAsync();
+        }
         await _aapTransport.DisposeAsync();
-        _audioController.Dispose();
+        _audioController?.Dispose();
     }
 }

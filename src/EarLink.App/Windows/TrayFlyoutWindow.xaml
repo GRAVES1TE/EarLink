@@ -16,6 +16,8 @@
             Margin="12"
             CornerRadius="28"
             Background="{DynamicResource BgWindowBrush}"
+            BorderBrush="{DynamicResource DividerBrush}"
+            BorderThickness="1"
             Padding="18,18,18,16"
             RenderTransformOrigin="0.5,1">
         <Border.RenderTransform>
@@ -32,7 +34,13 @@
                        Foreground="{DynamicResource TextPrimaryBrush}"
                        HorizontalAlignment="Center"
                        TextTrimming="CharacterEllipsis"
-                       Margin="0,2,0,16"/>
+                       Margin="0,2,0,4"/>
+
+            <!-- Студийная векторная иллюстрация кейса и наушников -->
+            <controls:HeadphonesIllustration Height="122"
+                                             IsCompact="True"
+                                             LedIsAmber="{Binding IsCaseLedAmber}"
+                                             Margin="0,0,0,8"/>
 
             <!-- 3 кольца заряда 34px с процентами под кольцом -->
             <UniformGrid Columns="3" Margin="0,0,0,18">

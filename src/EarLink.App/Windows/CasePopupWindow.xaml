@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:EarLink.App.Controls"
         Title="EarLink Case Popup"
-        Width="336" SizeToContent="Height"
+        Width="352" SizeToContent="Height"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -13,9 +13,11 @@
         FontFamily="Segoe UI Variable, Segoe UI">
     <Border x:Name="CardRoot"
             Margin="12"
-            CornerRadius="28"
+            CornerRadius="36"
             Background="{DynamicResource BgWindowBrush}"
-            Padding="20,20,20,18"
+            BorderBrush="{DynamicResource DividerBrush}"
+            BorderThickness="1"
+            Padding="22,18,22,20"
             RenderTransformOrigin="0.5,0.85">
         <Border.RenderTransform>
             <TransformGroup>
@@ -24,21 +26,61 @@
             </TransformGroup>
         </Border.RenderTransform>
         <Border.Effect>
-            <DropShadowEffect BlurRadius="34" ShadowDepth="10" Opacity="0.62"/>
+            <DropShadowEffect BlurRadius="36" ShadowDepth="10" Opacity="0.65"/>
         </Border.Effect>
 
         <StackPanel>
-            <TextBlock Text="{Binding DeviceTitle}"
-                       FontSize="18" FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextPrimaryBrush}"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,12"/>
+            <!-- Заголовок по центру + круглая кнопка закрытия в правом верхнем углу (iOS Proximity Sheet) -->
+            <Grid Margin="0,0,0,2">
+                <TextBlock Text="{Binding DeviceTitle}"
+                           FontSize="20" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           Margin="32,0,32,0"/>
 
-            <!-- Студийный вектор наушников и кейса -->
-            <controls:HeadphonesIllustration HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                <Button HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Width="28" Height="28"
+                        Cursor="Hand"
+                        Click="Dismiss_Click"
+                        ToolTip="Закрыть">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="CloseBg"
+                                    CornerRadius="14"
+                                    Background="{DynamicResource SurfaceTrackBrush}">
+                                <Path Data="M1,1 L9,9 M9,1 L1,9"
+                                      Stroke="{DynamicResource TextSecondaryBrush}"
+                                      StrokeThickness="1.7"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      Width="9" Height="9"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="CloseBg" Property="Background" Value="{DynamicResource SurfaceHoverBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="CloseBg" Property="Opacity" Value="0.72"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
 
-            <!-- 3 кольца 34px с процентами снизу -->
-            <UniformGrid Columns="3" Margin="0,0,0,18">
+            <!-- Студийная векторная иллюстрация кейса и наушников -->
+            <controls:HeadphonesIllustration x:Name="HeroIllustration"
+                                             Height="174"
+                                             LedIsAmber="{Binding IsCaseLedAmber}"
+                                             Margin="0,2,0,8"/>
+
+            <!-- 3 кольца заряда с процентами снизу -->
+            <UniformGrid Columns="3" Margin="4,0,4,18">
                 <controls:BatteryRingControl Label="Левый"
                                              Percent="{Binding LeftPercent}"
                                              IsCharging="{Binding LeftCharging}"/>
@@ -50,21 +92,12 @@
                                              IsCharging="{Binding CaseCharging}"/>
             </UniformGrid>
 
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <Button Style="{StaticResource ApplePrimaryButtonStyle}"
-                        Content="Подключить"
-                        Margin="0,0,8,0"
-                        Click="ConnectAudio_Click"/>
-                <Button Grid.Column="1"
-                        Style="{StaticResource AppleSecondaryButtonStyle}"
-                        Content="Скрыть"
-                        Click="Dismiss_Click"/>
-            </Grid>
+            <!-- Единая широкая капсульная кнопка действия как на iOS -->
+            <Button Style="{StaticResource ApplePrimaryButtonStyle}"
+                    Height="44"
+                    Content="{Binding CasePopupActionText}"
+                    HorizontalAlignment="Stretch"
+                    Click="PrimaryAction_Click"/>
         </StackPanel>
     </Border>
 </Window>

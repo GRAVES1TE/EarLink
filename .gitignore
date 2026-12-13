@@ -19,6 +19,7 @@ Thumbs.db
 Desktop.ini
 
 dist/
+src/EarLink.Installer/Assets/payload.zip
 run-earlink.cmd
 PRODUCT.md
 AGENTS.md

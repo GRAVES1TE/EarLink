@@ -1,0 +1,170 @@
+<Window x:Class="EarLink.Installer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:EarLink.Installer.Controls"
+        Title="Установка EarLink"
+        Width="460" Height="620"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanMinimize"
+        Background="{StaticResource BgWindowBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="Segoe UI Variable, Segoe UI">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="38"
+                      ResizeBorderThickness="4"
+                      GlassFrameThickness="0"
+                      CornerRadius="12"
+                      UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource DividerBrush}" BorderThickness="1">
+        <Grid Margin="26,12,26,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя строка управления окном -->
+            <Grid Grid.Row="0" Height="32">
+                <TextBlock Text="EarLink v1.1"
+                           FontSize="12.5"
+                           Foreground="{StaticResource TextTertiaryBrush}"
+                           VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource TitleBarButtonStyle}" Click="Minimize_Click" ToolTip="Свернуть">
+                        <Rectangle Width="10" Height="1.3" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                    </Button>
+                    <Button x:Name="CloseBtn" Style="{StaticResource TitleBarCloseButtonStyle}" Click="Close_Click" ToolTip="Закрыть">
+                        <Path Data="M1,1 L9,9 M9,1 L1,9"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Width="10" Height="10"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Основное содержимое -->
+            <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                <controls:HeadphonesIllustration x:Name="HeroIllustration" Height="156" Margin="0,0,0,8"/>
+
+                <TextBlock x:Name="HeadlineText"
+                           Text="EarLink"
+                           FontSize="26"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,4"/>
+                <TextBlock x:Name="SubheadText"
+                           Text="Монитор заряда и быстрое переключение для AirPods на Windows"
+                           FontSize="13.5"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           MaxWidth="340"
+                           LineHeight="19"
+                           Margin="0,0,0,22"/>
+
+                <!-- Экран 1: Настройки перед установкой -->
+                <StackPanel x:Name="OptionsPanel">
+                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="22" Padding="18,4">
+                        <StackPanel>
+                            <Grid MinHeight="50">
+                                <TextBlock Text="Запускать с Windows" FontSize="14.5" VerticalAlignment="Center"/>
+                                <CheckBox x:Name="AutostartCheck"
+                                          Style="{StaticResource AppleSwitchStyle}"
+                                          HorizontalAlignment="Right"
+                                          IsChecked="True"/>
+                            </Grid>
+                            <Border Height="1" Background="{StaticResource DividerBrush}"/>
+                            <Grid MinHeight="50">
+                                <TextBlock Text="Ярлык на рабочем столе" FontSize="14.5" VerticalAlignment="Center"/>
+                                <CheckBox x:Name="DesktopShortcutCheck"
+                                          Style="{StaticResource AppleSwitchStyle}"
+                                          HorizontalAlignment="Right"
+                                          IsChecked="False"/>
+                            </Grid>
+                            <Border Height="1" Background="{StaticResource DividerBrush}"/>
+                            <Grid MinHeight="52">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Папка" FontSize="14.5" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock x:Name="InstallPathText"
+                                           Grid.Column="1"
+                                           FontSize="12.5"
+                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"
+                                           TextTrimming="CharacterEllipsis"
+                                           Margin="0,0,4,0"/>
+                                <Button Grid.Column="2"
+                                        Style="{StaticResource AppleGhostButtonStyle}"
+                                        Content="Изменить"
+                                        Click="BrowseFolder_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Быстрый запуск без распаковки при старте и удаление через «Приложения и возможности»."
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="14,10,14,0"
+                               LineHeight="17"/>
+                </StackPanel>
+
+                <!-- Экран 2: Прогресс установки -->
+                <StackPanel x:Name="ProgressPanel" Visibility="Collapsed" Margin="8,8,8,0">
+                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="22" Padding="20,18">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,12">
+                                <TextBlock x:Name="ProgressStatusText"
+                                           Text="Подготовка файлов…"
+                                           FontSize="14"
+                                           Foreground="{StaticResource TextPrimaryBrush}"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="ProgressPercentText"
+                                           Text="0 %"
+                                           FontSize="14"
+                                           FontWeight="Medium"
+                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                           HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Height="8" ClipToBounds="True">
+                                <Border CornerRadius="4" Background="{StaticResource SurfaceTrackBrush}"/>
+                                <Border x:Name="ProgressFill"
+                                        CornerRadius="4"
+                                        Background="{StaticResource GreenBrush}"
+                                        HorizontalAlignment="Left"
+                                        Width="0"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="ErrorText"
+                               Visibility="Collapsed"
+                               Foreground="{StaticResource RedBrush}"
+                               FontSize="12.5"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               Margin="8,12,8,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Нижняя капсульная кнопка -->
+            <StackPanel Grid.Row="2" Margin="0,16,0,0">
+                <Button x:Name="ActionButton"
+                        Style="{StaticResource ApplePrimaryButtonStyle}"
+                        Content="Установить"
+                        Click="ActionButton_Click"/>
+                <TextBlock Text="by GRAVES1TE • Open Source (MIT)"
+                           FontSize="11.5"
+                           Foreground="{StaticResource TextTertiaryBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,12,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
